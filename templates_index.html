@@ -1,0 +1,36 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🤖 Gemini + Copilot (RU)</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .msg { margin: 5px 0; padding: 5px; background: #f0f0f0; }
+    .user { color: blue; font-weight: bold; }
+    .assistant { color: green; }
+  </style>
+</head>
+<body>
+  <h1>💬 Чаты пользователей (только русский)</h1>
+  <p>Введите ID пользователя:</p>
+  <input type="number" id="userId" />
+  <button onclick="loadChat()">Загрузить</button>
+  <div id="chat"></div>
+
+  <script>
+    async function loadChat() {
+      const userId = document.getElementById('userId').value;
+      const res = await fetch(`/chat/${userId}`);
+      const data = await res.json();
+      const chatDiv = document.getElementById('chat');
+      chatDiv.innerHTML = '<h2>Чат</h2>';
+      data.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'msg ' + m.role;
+        div.innerText = `${m.role}: ${m.content}`;
+        chatDiv.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>

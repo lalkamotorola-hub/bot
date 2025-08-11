@@ -1,0 +1,7 @@
+python-telegram-bot
+google-generativeai
+groq
+aiohttp
+nest-asyncio
+flask
+pillow
